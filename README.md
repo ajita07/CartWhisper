@@ -1,4 +1,4 @@
-<img width="1919" height="948" alt="image" src="https://github.com/user-attachments/assets/0fcc2504-7d17-4303-a1a6-556fcc17c5f0" /># 🛍️ CartWhisper
+🛍️ CartWhisper
 
 CartWhisper is a curated product discovery platform that helps users find trending, useful, and budget-friendly Amazon products across categories like kitchen, fashion, decor, and more.
 
