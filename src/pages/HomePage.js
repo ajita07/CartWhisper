@@ -55,42 +55,62 @@ const HomePage = () => {
     });
 
   const ProductCard = ({ product }) => (
-    <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.04)' }} data-testid={`product-card-${product.id}`}>
-      <div className="h-36 sm:h-44 lg:h-56 w-full overflow-hidden rounded-t-2xl bg-white">
-        <img
-          src={product.image}
-          alt={product.name}
-          onError={(e) => {
-            e.target.src = "https://via.placeholder.com/300x300?text=No+Image";
-          }}
-          className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
-        />
-      </div>
-      <div className="p-3 sm:p-4 lg:p-5">
-        <h3 className="text-sm sm:text-base lg:text-lg font-medium text-[#2C302E] mb-1 sm:mb-2 line-clamp-2 min-h-[40px] sm:min-h-[48px]" data-testid="product-name">{product.name}</h3>
-        <p className="text-base sm:text-lg lg:text-xl font-semibold text-[#8CA692] mb-2 sm:mb-4" data-testid="product-price">₹{product.price}</p>
-        <a
-          href={product.amazon_link}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="view-on-amazon-btn"
-        >
-          <Button
-            className="w-full rounded-lg py-2 sm:py-3 text-xs sm:text-sm lg:text-base font-medium"
-            style={{
-              backgroundColor: '#8CA692',
-              color: 'white',
-              transition: 'all 200ms'
+    <div
+      id={`product-${product.id}`}
+      className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+    >
+      <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.04)' }} data-testid={`product-card-${product.id}`}>
+        <div className="h-36 sm:h-44 lg:h-56 w-full overflow-hidden rounded-t-2xl bg-white">
+          <img
+            src={product.image}
+            alt={product.name}
+            onError={(e) => {
+              e.target.src = "https://via.placeholder.com/300x300?text=No+Image";
             }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#768F7B'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#8CA692'}
+            className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+          />
+        </div>
+        <div className="p-3 sm:p-4 lg:p-5">
+          <h3 className="text-sm sm:text-base lg:text-lg font-medium text-[#2C302E] mb-1 sm:mb-2 line-clamp-2 min-h-[40px] sm:min-h-[48px]" data-testid="product-name">{product.name}</h3>
+          <p className="text-base sm:text-lg lg:text-xl font-semibold text-[#8CA692] mb-2 sm:mb-4" data-testid="product-price">₹{product.price}</p>
+          <a
+            href={product.amazon_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="view-on-amazon-btn"
           >
-            View on Amazon
-          </Button>
-        </a>
+            <Button
+              className="w-full rounded-lg py-2 sm:py-3 text-xs sm:text-sm lg:text-base font-medium"
+              style={{
+                backgroundColor: '#8CA692',
+                color: 'white',
+                transition: 'all 200ms'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#768F7B'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#8CA692'}
+            >
+              View on Amazon
+            </Button>
+          </a>
+        </div>
       </div>
     </div>
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("product");
+
+    if (productId) {
+      setTimeout(() => {
+        const el = document.getElementById(`product-${productId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 1000); // wait for products to load
+    }
+  }, [products]);
+
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F9F6F0' }}>
@@ -331,8 +351,8 @@ const HomePage = () => {
 
           {/* All Products Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">            {filteredProducts.map(product => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+            <ProductCard key={product.id} product={product} />
+          ))}
           </div>
         </div>
       </section>
@@ -345,8 +365,8 @@ const HomePage = () => {
               Budget Finds Under ₹999
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">              {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              <ProductCard key={product.id} product={product} />
+            ))}
             </div>
           </div>
         </section>

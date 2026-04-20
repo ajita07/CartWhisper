@@ -422,6 +422,17 @@ const AdminPage = () => {
                         <Button
                           variant="ghost"
                           size="sm"
+                          onClick={() => {
+                            const url = `${window.location.origin}/?product=${product.id}`;
+                            navigator.clipboard.writeText(url);
+                            alert("Product link copied ✅");
+                          }}
+                        >
+                          🔗 Copy Link
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
                           onClick={() => openEditDialog(product)}
                           data-testid={`edit-btn-${product.id}`}
                         >
